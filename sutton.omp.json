@@ -70,6 +70,9 @@
                     "foreground": "#1e1e2e",
                     "powerline_symbol": "\ue0b0",
                     "background": "#f9e2af",
+                    "background_templates": [
+                        "{{ if ne .Env.MEDIAX_CHARLES .Env.MEDIAX_OUTPUT_DIR }}#fab387{{ end }}"
+                    ],
                     "type": "text"
                 },
                 {
