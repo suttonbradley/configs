@@ -5,7 +5,9 @@ fi
 
 # Environment variables
 export RUSTC_WRAPPER='sccache'
+# Set in ~/local.zsh: SCCACHE_CACHE_SIZE, SCCACHE_BASEDIRS in ~/.config/sccache/config (+ sccache-refresh)
 export EDITOR='nvim'
+# Set in ~/local.zsh: BROWSER, AITOOLS_MS_SYSTEM_BROWSER
 
 # Oh My Zsh
 export ZSH=~/.oh-my-zsh
@@ -65,6 +67,7 @@ source ~/code/configs/zsh/notif.zsh
 source ~/code/configs/zsh/help.zsh
 
 # Source local overrides if present
+# (machine-specific: PATH additions, BUILD, WINDOWS_HOME, ws/charles, ~/secrets.zsh)
 [[ -f ~/local.zsh ]] && source ~/local.zsh
 
 # Zoxide
