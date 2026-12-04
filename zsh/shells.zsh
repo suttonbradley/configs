@@ -98,3 +98,12 @@ shells() {
     fi
   done
 }
+
+# Complete g with shell indexes, each shown with its dir
+_g() {
+  _SHELLS[$_SHELLS_IDX]="$PWD"
+  local -a idx; local i
+  for i in {1..${#_SHELLS[@]}}; do idx+=("$(( i - 1 )):${_SHELLS[$i]}"); done
+  _describe -V shell idx
+}
+compdef _g g

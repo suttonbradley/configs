@@ -15,8 +15,23 @@ _gw_path_for_branch() {
     $0 == "branch " ref { print path; exit }'
 }
 
-# fzf-pick a worktree path ($1 = initial query)
-_gw_pick() { git worktree list | fzf --query "${1:-}" --select-1 --exit-0 | awk '{print $1}' }
+# Worktree dir names as name:branch (completion candidates)
+_gw_names() {
+  git worktree list --porcelain 2>/dev/null | awk '
+    /^worktree / { n = substr($0, 10); sub(/.*\//, "", n) }
+    /^branch /   { print n ":" substr($0, 19) }
+    /^detached/  { print n ":(detached)" }'
+}
+
+# Worktree path ($1 = dir name if it names exactly one worktree, else fzf with $1 as query)
+_gw_pick() {
+  if [[ -n "$1" ]]; then
+    local -a hits=("${(@f)$(git worktree list --porcelain | awk -v n="$1" '
+      /^worktree / { p = substr($0, 10); b = p; sub(/.*\//, "", b); if (b == n) print p }')}")
+    (( ${#hits} == 1 )) && [[ -n "$hits[1]" ]] && { echo "$hits[1]"; return }
+  fi
+  git worktree list | fzf --query "${1:-}" --select-1 --exit-0 | awk '{print $1}'
+}
 
 # List worktrees
 alias gwl='git worktree list'
@@ -68,3 +83,5 @@ gwrm() {
 # ---------- Completions ----------
 compdef _git gwn=git-checkout
 compdef _git gwfree=git-branch
+_gwcd() { local -a wts=("${(@f)$(_gw_names)}"); _describe worktree wts }
+compdef _gwcd gwcd gwrm

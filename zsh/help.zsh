@@ -34,3 +34,7 @@ zhelp() {
     { desc = ""; in_comment = 0 }
   ' "${files[@]}"
 }
+
+# Complete zhelp with config file names
+_zhelp() { compadd ~/code/configs/zsh/{zshrc,*.zsh}(N:t:r) }
+compdef _zhelp zhelp

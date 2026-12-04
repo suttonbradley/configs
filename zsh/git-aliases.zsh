@@ -118,4 +118,5 @@ compdef _git grsh=git-reset
 compdef _git gmb=git-merge-base
 compdef _git gdel=git-branch
 compdef _git gde=git-branch
-compdef _git gder=git-branch
+_gder() { compadd ${${(f)"$(git for-each-ref --format='%(refname:lstrip=3)' refs/remotes/origin 2>/dev/null)"}:#HEAD} }
+compdef _gder gder
