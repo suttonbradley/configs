@@ -140,6 +140,54 @@ New-Item -ItemType SymbolicLink -Path (Join-Path $env:APPDATA "herdr\config.toml
 ```
 After editing: `herdr config check` to validate, `herdr server reload-config` to apply.
 
+## Herdr app (Windows) + herdr-core in WSL
+The Herdr desktop app runs on Windows; its terminals run in herdr-core (`hc`)
+inside WSL. Separate from the TUI's `herdr.toml` above. The app's own settings
+(`keys.json`, `settings.json`) live in `%USERPROFILE%\.config\herdr-app`.
+
+Lost terminals (WSL shutdown, core crash) come back as fresh shells in their
+last folder, with the same `$HC_TERMINAL_ID`, but their program is never rerun.
+hc's native resume (OSC 7577) is disabled for a root core, and Claude Code
+doesn't emit it anyway. So `claude/hc-resume.sh` (a Claude Code hook) records
+each terminal's Claude session, and `zsh/herdr.zsh` runs `claude --resume <id>`
+at the recovered shell's first prompt.
+
+New machine:
+1. WSL basics (then `wsl --shutdown` from PowerShell to apply):
+   ```bash
+   printf '[boot]\nsystemd=true\n' | sudo tee -a /etc/wsl.conf   # hc runs under systemd --user, outlives logins
+   chsh -s /usr/bin/zsh                               # recovered terminals get the login shell
+   sudo apt install jq                                # used by the hook
+   ```
+   hc copies its environment from the login shell, so `~/.zprofile` needs the PATH
+   bits `.zshrc` doesn't add (`claude` lives in `~/.local/bin`):
+   ```bash
+   export PATH="$HOME/.local/bin:$PATH"
+   . "$HOME/.cargo/env"
+   ```
+2. Install the [Herdr app](https://herdr.dev) on Windows. Settings → Machines →
+   pick the distro, Restart; Setup installs `hc` in it. In the app's `settings.json`
+   add `"worktrees": { "directory": "~/code/git-worktrees" }` (matches `worktree.zsh`).
+3. Link the configs (zsh side is already in `zshrc`):
+   ```bash
+   # restore_screen: show a lost terminal's last screen above its new shell
+   mkdir -p ~/.config/herdr-core
+   ln -sf ~/code/configs/herdr-core.toml ~/.config/herdr-core/config.toml
+   # skill: Claude uses hc / herdr-app ("open a split pane to build this")
+   ln -sfn ~/code/configs/claude/skills/herdr-core ~/.claude/skills/herdr-core
+   # the skill calls `herdr-app`; WSL only finds the Windows exe as `herdr-app.exe`
+   ln -sf "$(command -v herdr-app.exe)" ~/.local/bin/herdr-app
+   ```
+4. Register the hook in `~/.claude/settings.json` (merge into existing `hooks`;
+   adjust the path if `$HOME` isn't `/root`):
+   ```json
+   "hooks": {
+     "SessionStart": [{ "hooks": [{ "type": "command", "command": "/root/code/configs/claude/hc-resume.sh" }] }],
+     "SessionEnd":   [{ "hooks": [{ "type": "command", "command": "/root/code/configs/claude/hc-resume.sh" }] }]
+   }
+   ```
+5. Check: start `claude` in a Herdr pane, `wsl --shutdown`, reopen Herdr; it should resume.
+
 
 ## espanso
 [Install espanso](https://espanso.org/install/), then:

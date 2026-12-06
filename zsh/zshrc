@@ -66,6 +66,9 @@ source ~/code/configs/zsh/notif.zsh
 # zhelp: list aliases/functions from these configs
 source ~/code/configs/zsh/help.zsh
 
+# herdr-core: resume Claude in terminals recovered after a WSL shutdown
+source ~/code/configs/zsh/herdr.zsh
+
 # Source local overrides if present
 # (machine-specific: PATH additions, Vega CLI, BUILD, WINDOWS_HOME, ws/charles, ~/secrets.zsh)
 [[ -f ~/local.zsh ]] && source ~/local.zsh

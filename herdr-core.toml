@@ -1,0 +1,7 @@
+# herdr-core (hc): the terminal runtime behind the Herdr app.
+# Symlinked to ~/.config/herdr-core/config.toml (see README). Reference: `hc --skill`.
+# The app's own settings (keys.json, settings.json) live on the Windows side.
+
+# When a lost terminal comes back (WSL shutdown, core crash), show its last
+# saved screen above the new shell, so you can see what it was doing.
+restore_screen = true

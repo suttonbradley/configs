@@ -1,5 +1,6 @@
 onboarding = false
 # herdr — terminal workspace manager for coding agents.
+# NOTE: use with herdr TUI only
 # Symlinked to ~/.config/herdr/config.toml (see README).
 # Full annotated reference: `herdr --default-config`
 # Validate: `herdr config check`   Apply: `herdr server reload-config`
