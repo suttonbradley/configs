@@ -188,6 +188,21 @@ New machine:
    ```
 5. Check: start `claude` in a Herdr pane, `wsl --shutdown`, reopen Herdr; it should resume.
 
+### Ctrl+P shows agents' live titles (`picker-live`)
+Shipped `picker` labels unnamed tabs "1", "2"; `herdr-app/mods/picker-live/main.js` is
+a clone that shows/searches the same label as the tab bar (agent's live title). Shipped
+mods get restored on start, hence the clone. Install (WSL):
+```bash
+H=$(wslpath "$(powershell.exe -NoProfile -c '$env:USERPROFILE' | tr -d '\r')")/.config/herdr-app
+herdr-app do mod.clone '{"name":"picker","as":"picker-live"}'
+cp ~/code/configs/herdr-app/mods/picker-live/main.js $H/mods/picker-live/
+herdr-app check "$(wslpath -w $H/mods/picker-live)"
+sed -i 's|"ctrl-p": "mod.open:picker"|"ctrl-p": "mod.open:picker-live"|' $H/keys.json   # then: no $H/keys.error
+```
+Also add a line to `$H/AGENTS.local.md` saying so. Undo: point `ctrl-p` back to
+`mod.open:picker`; delete `$H/mods/picker-live`. After a Herdr update changes `picker`,
+re-clone and re-apply (the diff is small: `clean()`/`label()` from `sheet-tabs`, used in `rows()`).
+
 ## Claude Code output style
 `claude/output-styles/terse.md` keeps answers short (system-prompt level, stronger than CLAUDE.md):
 ```bash
