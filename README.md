@@ -188,6 +188,14 @@ New machine:
    ```
 5. Check: start `claude` in a Herdr pane, `wsl --shutdown`, reopen Herdr; it should resume.
 
+## Claude Code output style
+`claude/output-styles/terse.md` keeps answers short (system-prompt level, stronger than CLAUDE.md):
+```bash
+mkdir -p ~/.claude/output-styles
+ln -sf ~/code/configs/claude/output-styles/terse.md ~/.claude/output-styles/terse.md
+```
+Then set `"outputStyle": "terse"` in `~/.claude/settings.json` (or `/config` → Output style). Applies to new sessions.
+
 
 ## espanso
 [Install espanso](https://espanso.org/install/), then:
