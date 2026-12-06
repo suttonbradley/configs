@@ -67,7 +67,7 @@ source ~/code/configs/zsh/notif.zsh
 source ~/code/configs/zsh/help.zsh
 
 # Source local overrides if present
-# (machine-specific: PATH additions, BUILD, WINDOWS_HOME, ws/charles, ~/secrets.zsh)
+# (machine-specific: PATH additions, Vega CLI, BUILD, WINDOWS_HOME, ws/charles, ~/secrets.zsh)
 [[ -f ~/local.zsh ]] && source ~/local.zsh
 
 # Zoxide
@@ -75,6 +75,3 @@ eval "$(zoxide init zsh --cmd cd)"
 
 # Prompt
 eval "$(oh-my-posh init zsh -c ~/code/configs/sutton.omp.json)"
-
-#Vega CLI
-source "/root/vega/env"
