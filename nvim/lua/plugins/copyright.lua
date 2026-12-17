@@ -1,6 +1,6 @@
 return {
     "LittleMorph/copyright-updater.nvim",
-    event = "BufModifiedSet",
+    event = { "BufReadPost", "BufNewFile" },
     opts = {
         silent = true,
         return_cursor = true,
