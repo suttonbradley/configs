@@ -61,7 +61,7 @@ return { {
                             make_display = function()
                                 return function(e)
                                     local wt = e.value.text
-                                    return wt.label, wt.current and { { { 0, #wt.label }, "String" } } or nil
+                                    return wt.label, wt.current and { { { 0, #wt.label }, "WorktreeCurrent" } } or nil
                                 end
                             end,
                         },

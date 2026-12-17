@@ -71,6 +71,8 @@ local function switch_worktree()
         wt.label = wt.branch and ('%-' .. width .. 's │ %s'):format(wt.name, wt.branch) or wt.name
     end
 
+    -- set per open: :colorscheme clears highlight groups. default = a colorscheme can override it
+    vim.api.nvim_set_hl(0, 'WorktreeCurrent', { link = 'DiagnosticOk', default = true })
     vim.ui.select(ordered, {
         prompt = 'Worktree',
         kind = 'worktree',
