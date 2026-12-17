@@ -236,6 +236,14 @@ cp -f $"($env.home)/code/configs/espanso/config/default.yml" $"($env.home)/Libra
 echo $"imports:\n  - \"($env.home)/code/configs/espanso/match/base.yml\"\n  - \"($env.home)/espanso.yml\"\n" | save -f $"($env.home)/Library/Application Support/espanso/match/base.yml"
 ```
 
+## Karabiner-Elements (Mac)
+Windows-style shortcuts (Ctrl+letter → Cmd+letter, Home/End, etc.), skipped in terminal apps. Link the whole directory, not just `karabiner.json`, so Karabiner keeps auto-reloading on change:
+```bash
+mv ~/.config/karabiner ~/.config/karabiner.bak  # if it exists
+ln -s ~/code/configs/karabiner ~/.config/karabiner
+```
+Adding a new terminal app? Append its bundle id to every `frontmost_application_unless` list in both `karabiner.json` and `assets/complex_modifications/windows-editing.json`, or Ctrl+C there becomes Cmd+C.
+
 ## [Windows] Disabling web search on start menu
 Write a reg key `BingSearchEnabled` (DWord w/ value 0) under `Computer\HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Search`:
 

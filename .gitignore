@@ -4,3 +4,4 @@ git-hooks/*
 !git-hooks/pre-push
 !git-hooks/pre-push.ps1
 .DS_Store
+karabiner/automatic_backups/
