@@ -53,7 +53,20 @@ return { {
     config = function()
         require("telescope").setup {
             extensions = {
-                ["ui-select"] = { require("telescope.themes").get_dropdown {} }
+                ["ui-select"] = {
+                    require("telescope.themes").get_dropdown {},
+                    specific_opts = {
+                        -- config/worktree.lua picker: color the current worktree
+                        worktree = {
+                            make_display = function()
+                                return function(e)
+                                    local wt = e.value.text
+                                    return wt.label, wt.current and { { { 0, #wt.label }, "String" } } or nil
+                                end
+                            end,
+                        },
+                    },
+                }
             }
         }
         require("telescope").load_extension("ui-select")

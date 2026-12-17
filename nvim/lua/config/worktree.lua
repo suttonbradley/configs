@@ -27,6 +27,23 @@ local function repoint(from, to)
     if #missing > 0 then
         vim.notify('Not in ' .. vim.fs.basename(to) .. ': ' .. table.concat(missing, ', '), vim.log.levels.WARN)
     end
+    -- close the old checkout's background buffers (one copy of each file in the buffer list)
+    local function old(path) return path == from or vim.startswith(path, from .. '/') end
+    for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+        if old(vim.api.nvim_buf_get_name(buf)) and not vim.bo[buf].modified and #vim.fn.win_findbuf(buf) == 0 then
+            vim.api.nvim_buf_delete(buf, {})
+        end
+    end
+    -- rustaceanvim shares one rust-analyzer across roots (as workspace folders) and never drops one:
+    -- unload the old checkout once none of its buffers are attached
+    for _, client in ipairs(vim.lsp.get_clients({ name = 'rust-analyzer' })) do
+        local in_use = vim.iter(vim.tbl_keys(client.attached_buffers)):any(function(b) return old(vim.api.nvim_buf_get_name(b)) end)
+        local removed = vim.tbl_filter(function(f) return old(f.name) end, client.workspace_folders or {})
+        if not in_use and #removed > 0 then
+            client:notify('workspace/didChangeWorkspaceFolders', { event = { added = {}, removed = removed } })
+            client.workspace_folders = vim.tbl_filter(function(f) return not old(f.name) end, client.workspace_folders)
+        end
+    end
 end
 
 local function switch_worktree()
@@ -41,12 +58,23 @@ local function switch_worktree()
         local branch = line:match('^branch refs/heads/(.+)')
         if branch then wts[#wts].branch = branch end
     end
-    local width = 0
-    for _, wt in ipairs(wts) do width = math.max(width, #wt.name) end
+    -- current first (highlighted via the 'worktree' kind in plugins/telescope.lua), then main, then the rest.
+    -- Branch column only when it isn't just the dir name (gwn layout: task/sutton/foo-bar -> foo-bar).
+    local ordered, width = {}, 0
+    for _, wt in ipairs(wts) do
+        wt.current = wt.path == root
+        table.insert(ordered, wt.current and 1 or #ordered + 1, wt)
+        if wt.branch:gsub('^task/sutton/', ''):gsub('/', '-') == wt.name then wt.branch = nil end
+        if wt.branch then width = math.max(width, #wt.name) end
+    end
+    for _, wt in ipairs(ordered) do
+        wt.label = wt.branch and ('%-' .. width .. 's │ %s'):format(wt.name, wt.branch) or wt.name
+    end
 
-    vim.ui.select(wts, {
+    vim.ui.select(ordered, {
         prompt = 'Worktree',
-        format_item = function(wt) return ('%-' .. width .. 's │ %s'):format(wt.name, wt.branch) end,
+        kind = 'worktree',
+        format_item = function(wt) return wt.label end,
     }, function(wt)
         if wt and wt.path ~= root then repoint(root, wt.path) end
     end)
