@@ -104,7 +104,8 @@ vim.diagnostic.config({
     severity_sort = true,
 })
 require("config.lazy")
-require("config.harpoon")
+-- require("config.harpoon") -- harpoon disabled, see lua/plugins/harpoon.lua
+require("config.worktree")
 -- Remove some annoying format options (comment wrapping, etc.)
 vim.api.nvim_create_autocmd("BufWinEnter", {
     pattern = "*",

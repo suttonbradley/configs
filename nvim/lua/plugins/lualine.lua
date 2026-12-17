@@ -10,6 +10,10 @@ return {
                 lualine_c = {
                     function()
                         local session = require("auto-session.lib").current_session_name(true)
+                        -- in a worktree (see config.worktree): session@<worktree dir>
+                        if session and session ~= "" and vim.fn.getcwd() ~= vim.fn.getcwd(-1, -1) then
+                            session = session .. "@" .. vim.fs.basename(vim.fn.getcwd())
+                        end
                         local filename = vim.fn.expand("%:.")  -- relative to cwd
                         if session and session ~= "" then
                             return session .. " | " .. filename
