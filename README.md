@@ -74,7 +74,7 @@ Note: `source`ing of these files is done in `env.nu`
    ```
 
 ## Git Config
-- **Set up git** config (including git-delta, vscode, and hooks) by pasting [gitconfig](./gitconfig) into global git config (`git config --global --edit`)
+- **Set up git** config (including git-delta and vscode) by pasting [gitconfig](./gitconfig) into global git config (`git config --global --edit`)
 
 ## Nushell Config Setup
 Link the nushell config files from this repo to the expected nushell config location:
@@ -90,22 +90,6 @@ ln -sf ~/code/configs/nu/config.nu ~/.config/nushell/config.nu
 ```powershell
 New-Item -ItemType SymbolicLink -Path (Join-Path $env:APPDATA "nushell\env.nu") -Value (Join-Path $env:USERPROFILE "code\configs\nu\env.nu") -Force
 New-Item -ItemType SymbolicLink -Path (Join-Path $env:APPDATA "nushell\config.nu") -Value (Join-Path $env:USERPROFILE "code\configs\nu\config.nu") -Force
-```
-
-## VSCode Snippets
-To incorporate `vscode-snippets`, you can create a symlink from the location VSCode expects to the `vscode-snippets` dir here by doing the following:
-1. Remove the old `snippets` dir, **after making sure there's nothing valuable there**
-2. Create the symlink
-### Windows
-From **Admin Powershell**:
-```
-Remove-Item -Recurse -Force $env:USERPROFILE\AppData\Roaming\Code\User\snippets
-New-Item -ItemType SymbolicLink -Path (Join-Path $env:USERPROFILE "AppData\Roaming\Code\User\snippets") -Value (Join-Path $env:USERPROFILE "code\configs\vscode-snippets")
-```
-### Mac/Linux
-```bash
-rm -rf `~/Library/Application Support/Code/User/snippets`
-ln -s ~/code/configs/vscode-snippets `~/Library/Application Support/Code/User/snippets`
 ```
 
 ## erdtree config
