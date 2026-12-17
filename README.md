@@ -43,6 +43,7 @@ Note: `source`ing of these files is done in `env.nu`
     Invoke-WebRequest -Uri https://static.rust-lang.org/rustup/dist/x86_64-pc-windows-msvc/rustup-init.exe -OutFile $env:USERPROFILE\rustup-init.exe
     . $env:USERPROFILE\rustup-init.exe
     ```
+    Linux/WSL: `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`
 - Cargo-installable utils
     ```
     cargo install cargo-binstall
@@ -68,9 +69,12 @@ Note: `source`ing of these files is done in `env.nu`
    ```bash
    git clone https://github.com/Aloxaf/fzf-tab ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/fzf-tab
    ```
-4. Symlink zshrc:
+4. Install `eza`, `zoxide` and `oh-my-posh` (see above); `zshrc` calls all three. It also sets `RUSTC_WRAPPER=sccache`, so cargo builds fail until `sccache` is installed.
+5. Symlink zshrc, make zsh the login shell, and put `~/.local/bin` on PATH (zsh doesn't read `~/.profile`):
    ```bash
    ln -sf ~/code/configs/zsh/zshrc ~/.zshrc
+   chsh -s /usr/bin/zsh
+   echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zprofile
    ```
 
 ## Git Config
@@ -214,7 +218,7 @@ cp -Force $home/code/configs/espanso/config/default.yml $env:appdata/espanso/con
 ```
 
 ### Mac
-To set up espanso via in nushell, do:
+To set up espanso in nushell, do:
 ```nushell
 cp -f $"($env.home)/code/configs/espanso/config/default.yml" $"($env.home)/Library/Application Support/espanso/config"
 echo $"imports:\n  - \"($env.home)/code/configs/espanso/match/base.yml\"\n  - \"($env.home)/espanso.yml\"\n" | save -f $"($env.home)/Library/Application Support/espanso/match/base.yml"
@@ -237,8 +241,14 @@ Set-ItemProperty -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Search" 
 
 # nvim
 ## Get nvim
+Needs Neovim 0.12+ (nvim-treesitter), plus the `tree-sitter` CLI and a C compiler to build parsers.
 ```powershell
 winget install Neovim.Neovim
+```
+Linux: distro packages are often too old (Ubuntu's apt has 0.11); use the [release tarball](https://github.com/neovim/neovim/releases/latest):
+```bash
+mkdir -p ~/.local/opt && curl -sSfL https://github.com/neovim/neovim/releases/latest/download/nvim-linux-$(uname -m).tar.gz | tar xz -C ~/.local/opt
+ln -sf ~/.local/opt/nvim-linux-$(uname -m)/bin/nvim ~/.local/bin/nvim
 ```
 
 ## symlink nvim config to this repo
