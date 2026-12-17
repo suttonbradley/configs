@@ -45,7 +45,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^org\\.alacritty$",
                                             "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.superlogical\\.rex$"
+                                            "^com\\.superlogical\\.rex$",
+                                            "^dev\\.herdr\\.app$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -84,7 +85,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^org\\.alacritty$",
                                             "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.superlogical\\.rex$"
+                                            "^com\\.superlogical\\.rex$",
+                                            "^dev\\.herdr\\.app$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -122,7 +124,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^org\\.alacritty$",
                                             "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.superlogical\\.rex$"
+                                            "^com\\.superlogical\\.rex$",
+                                            "^dev\\.herdr\\.app$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -160,7 +163,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^org\\.alacritty$",
                                             "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.superlogical\\.rex$"
+                                            "^com\\.superlogical\\.rex$",
+                                            "^dev\\.herdr\\.app$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -198,7 +202,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^org\\.alacritty$",
                                             "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.superlogical\\.rex$"
+                                            "^com\\.superlogical\\.rex$",
+                                            "^dev\\.herdr\\.app$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -236,7 +241,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^org\\.alacritty$",
                                             "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.superlogical\\.rex$"
+                                            "^com\\.superlogical\\.rex$",
+                                            "^dev\\.herdr\\.app$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -274,7 +280,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^org\\.alacritty$",
                                             "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.superlogical\\.rex$"
+                                            "^com\\.superlogical\\.rex$",
+                                            "^dev\\.herdr\\.app$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -312,7 +319,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^org\\.alacritty$",
                                             "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.superlogical\\.rex$"
+                                            "^com\\.superlogical\\.rex$",
+                                            "^dev\\.herdr\\.app$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -350,7 +358,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^org\\.alacritty$",
                                             "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.superlogical\\.rex$"
+                                            "^com\\.superlogical\\.rex$",
+                                            "^dev\\.herdr\\.app$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -388,7 +397,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^org\\.alacritty$",
                                             "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.superlogical\\.rex$"
+                                            "^com\\.superlogical\\.rex$",
+                                            "^dev\\.herdr\\.app$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -426,7 +436,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^org\\.alacritty$",
                                             "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.superlogical\\.rex$"
+                                            "^com\\.superlogical\\.rex$",
+                                            "^dev\\.herdr\\.app$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -464,7 +475,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^org\\.alacritty$",
                                             "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.superlogical\\.rex$"
+                                            "^com\\.superlogical\\.rex$",
+                                            "^dev\\.herdr\\.app$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -502,7 +514,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^org\\.alacritty$",
                                             "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.superlogical\\.rex$"
+                                            "^com\\.superlogical\\.rex$",
+                                            "^dev\\.herdr\\.app$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -540,7 +553,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^org\\.alacritty$",
                                             "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.superlogical\\.rex$"
+                                            "^com\\.superlogical\\.rex$",
+                                            "^dev\\.herdr\\.app$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -578,7 +592,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^org\\.alacritty$",
                                             "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.superlogical\\.rex$"
+                                            "^com\\.superlogical\\.rex$",
+                                            "^dev\\.herdr\\.app$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -616,7 +631,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^org\\.alacritty$",
                                             "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.superlogical\\.rex$"
+                                            "^com\\.superlogical\\.rex$",
+                                            "^dev\\.herdr\\.app$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -654,7 +670,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^org\\.alacritty$",
                                             "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.superlogical\\.rex$"
+                                            "^com\\.superlogical\\.rex$",
+                                            "^dev\\.herdr\\.app$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -692,7 +709,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^org\\.alacritty$",
                                             "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.superlogical\\.rex$"
+                                            "^com\\.superlogical\\.rex$",
+                                            "^dev\\.herdr\\.app$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -730,7 +748,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^org\\.alacritty$",
                                             "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.superlogical\\.rex$"
+                                            "^com\\.superlogical\\.rex$",
+                                            "^dev\\.herdr\\.app$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -773,7 +792,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^org\\.alacritty$",
                                             "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.superlogical\\.rex$"
+                                            "^com\\.superlogical\\.rex$",
+                                            "^dev\\.herdr\\.app$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -811,7 +831,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^org\\.alacritty$",
                                             "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.superlogical\\.rex$"
+                                            "^com\\.superlogical\\.rex$",
+                                            "^dev\\.herdr\\.app$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -849,7 +870,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^org\\.alacritty$",
                                             "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.superlogical\\.rex$"
+                                            "^com\\.superlogical\\.rex$",
+                                            "^dev\\.herdr\\.app$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -885,7 +907,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^org\\.alacritty$",
                                             "^com\\.github\\.wez\\.wezterm$",
-                                            "^com\\.superlogical\\.rex$"
+                                            "^com\\.superlogical\\.rex$",
+                                            "^dev\\.herdr\\.app$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
