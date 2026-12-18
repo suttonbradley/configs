@@ -1,4 +1,5 @@
 ## Short list
+- [ ] per-project rust-analyzer settings via [codesettings.nvim](https://github.com/mrjones2014/codesettings.nvim) ([rustaceanvim docs](https://github.com/mrcjkb/rustaceanvim?tab=readme-ov-file#how-to-dynamically-load-different-rust-analyzer-settings-per-project))
 - [ ] fix fzf
 - [ ] powershell LSP
 - [ ] none-ls?
