@@ -28,6 +28,9 @@ SessionStart)
   sync "$file.tmp.$$" && mv -f "$file.tmp.$$" "$file" && sync "$dir"
   ;;
 SessionEnd)
+  # a hangup (WSL shutdown, holder loss) also ends the session cleanly, with reason "other":
+  # keep the record so the recovered shell resumes it. /exit and ctrl+c give prompt_input_exit.
+  [[ $(jq -r .reason <<<"$input") == other ]] && exit 0
   # only forget our own session: /clear ends one and starts the next in the same terminal.
   # fsync the dir so a crash right after a clean exit can't bring the record back.
   [[ $(head -n1 "$file" 2>/dev/null) == "$sid" ]] && rm -f "$file" && sync "$dir"
